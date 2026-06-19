@@ -1,0 +1,16 @@
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import router from './router'
+import App from './App.vue'
+import './assets/main.css'
+
+const app = createApp(App)
+app.use(createPinia())
+app.use(router)
+
+// global 401 handler -> bounce to login
+window.addEventListener('los:unauthorized', () => {
+  if (router.currentRoute.value.name !== 'login') router.push({ name: 'login' })
+})
+
+app.mount('#app')
